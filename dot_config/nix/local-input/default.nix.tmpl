@@ -2,6 +2,7 @@
   # general
   username = "{{ .machine_username }}";
   isDesktop = {{ .is_desktop }};
+  pcType = "{{ .setting_pc_type }}";
   system = "{{ if eq .chezmoi.arch "amd64" }}x86_64{{ else if eq .chezmoi.arch "arm64" }}aarch64{{ else }}{{ fail "Unsupported Nix architecture" }}{{ end }}-{{ .chezmoi.os }}";
 
 {{ if and (hasKey . "custom_nix_profiles") .custom_nix_profiles }}
